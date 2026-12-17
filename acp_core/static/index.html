@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <title>Task board · ACP Core</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar-content">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="currentColor"/>
+          <path d="M7 23 16 8h5l-9 15zm8 5 9-15 3 5-6 10z" fill="#b5fa97"/>
+          <circle cx="26.5" cy="25.5" r="2.5" fill="white"/>
+        </svg>
+        <span>ACP <b>Core</b></span>
+      </div>
+      <div class="identity" id="identity" hidden>
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <label id="switcher" hidden>Demo role
+          <select id="role">
+            <option value="requester">Requester</option>
+            <option value="maker">Maker</option>
+            <option value="reviewer">Reviewer</option>
+          </select>
+        </label>
+        <span class="signed-in" id="signed-in"></span>
+        <button type="button" id="sign-out" class="icon-btn" title="Sign out" aria-label="Sign out"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="login" class="login wrap">
+    <div class="login-card">
+      <div class="login-intro dark">
+        <span class="eyebrow">ACP Core</span>
+        <h1>One task, one history.</h1>
+        <p>Assign work to a person or an agent, review the evidence and record the final decision.</p>
+      </div>
+      <form id="login-form" autocomplete="off" hidden>
+        <h2>Connect to your board</h2>
+        <label>Personal access token
+          <input name="token" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <small>Use a token from your server. It stays in memory until you sign out or reload this page.</small>
+        <p class="error" role="alert" hidden></p>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+      <p id="connecting" role="status">Connecting to the board…</p>
+      <noscript>Enable JavaScript to open the task board.</noscript>
+    </div>
+  </main>
+
+  <main class="wrap workspace" id="workspace" hidden>
+    <div class="page-head">
+      <div>
+        <h1>Task board</h1>
+        <p id="summary"></p>
+      </div>
+      <div class="tools">
+        <button type="button" class="icon-btn refresh" id="refresh" title="Refresh tasks" aria-label="Refresh tasks"></button>
+        <button type="button" class="btn primary" id="new-task">New task</button>
+      </div>
+    </div>
+    <p id="board-error" role="alert" class="error" hidden></p>
+    <div class="split">
+      <section class="queue" aria-label="Task list">
+        <div class="queue-controls">
+          <div class="search">
+            <input type="search" id="search" placeholder="Search tasks, people or skills" aria-label="Search tasks, people or skills" autocomplete="off">
+          </div>
+          <div id="filters" role="group" aria-label="Filter tasks"></div>
+        </div>
+        <div id="tasks"></div>
+      </section>
+      <section class="inspector" aria-label="Task details">
+        <button class="back" type="button" id="back">All tasks</button>
+        <div id="detail" tabindex="-1"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <form id="editor" autocomplete="off">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button id="dismiss" type="button" class="icon-btn" aria-label="Close dialog"></button>
+      </div>
+      <div id="fields"></div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div class="modal-foot">
+        <button id="cancel-edit" type="button" class="btn outline">Cancel</button>
+        <button id="submit-edit" type="submit" class="btn primary"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

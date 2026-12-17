@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acp-core-local"
+version = "0.1.0"
+description = "A local task board, HTTP API and evidence-based review workflow for people and agents"
+license = "Apache-2.0"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+acp-core = "acp_core.__main__:main"
+
+[tool.setuptools]
+packages = ["acp_core"]
+
+[tool.setuptools.package-data]
+acp_core = ["static/*.html", "static/*.js", "static/*.css", "static/*.svg"]
+
+[tool.ruff]
+line-length = 105
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
