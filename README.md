@@ -1,12 +1,16 @@
 # ACP Core
 
+**[Download ACP Link with Core included](https://github.com/Kasifa/acp-link/releases/latest)** · [中文快速上手](https://github.com/Kasifa/acp-link/blob/main/QUICKSTART.md)
+
+For a ready-to-use personal board, extract the package for your computer and open `acp-link` or `acp-link.exe`. Choose **Claim task → Run locally**. The app saves tasks on your computer and lets you switch roles for review and acceptance. Built-in checks work offline. [External coding agents](https://github.com/Kasifa/acp-link/blob/main/docs/coding.md) require a separate CLI and explicit confirmation.
+
 **A local task board for people and agents.** A person claims the task. A person or a delegated agent submits the result, how it was checked and the evidence. An independent reviewer can request changes. The requester records final acceptance.
 
 [中文指南](docs/zh-CN.md) · [Agent example](examples/README.md) · [HTTP API](docs/api.md) · [Security](SECURITY.md)
 
 ![A reviewer inspecting a synthetic task, verification steps and evidence on the ACP Core board](docs/board.png)
 
-## Try it in two minutes
+## Run the standalone Core server from source
 
 Use Python 3.11 or later. From the root of your checkout, run the following command. The board and the example use only the standard library and the files in this repository.
 

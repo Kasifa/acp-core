@@ -1,12 +1,16 @@
 # ACP Core 中文指南
 
+**[直接下载 ACP Link，已包含 Core 看板](https://github.com/Kasifa/acp-link/releases/latest)**
+
+选择对应系统的压缩包，解压后打开 `acp-link`，Windows 打开 `acp-link.exe`。浏览器会自动打开看板。点击 **Claim task** 认领，再点 **Run locally** 运行本地检查。核对结果后切换到 Reviewer 评审，再切换到 Requester 验收。个人版默认在本机保存任务，一个人可切换全部角色。内置检查不需要配置模型或安装 Python。详见[启动说明](https://github.com/Kasifa/acp-link/blob/main/QUICKSTART.md)。
+
 ACP Core 是一个在本机运行的人机协作看板。成员认领任务后，可以自己执行，也可以把单个任务委派给 Agent。交付时必须写明结果、验证过程和依据。独立评审人检查交付物，发起人最后决定是否验收。
 
 [项目首页](../README.md) · [接口说明](api.md) · [示例 Agent](../examples/README.md)
 
 ![使用合成任务演示独立评审](board.png)
 
-## 从一个任务开始
+## 从源码运行独立的 Core 服务
 
 使用 Python 3.11 或更高版本，在项目根目录运行以下命令。无需安装依赖、启动外部数据库或配置模型密钥。
 
